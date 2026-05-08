@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>You're In! — Digital Marketing with AI Masterclass | sellIT.ng</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --bg: #080f0a;
+      --bg-2: #0e1a10;
+      --gold: #f0b429;
+      --gold-light: #ffd166;
+      --gold-dim: rgba(240,180,41,0.10);
+      --gold-border: rgba(240,180,41,0.20);
+      --green-bright: #28c840;
+      --text: #f0ede6;
+      --text-dim: #9a9590;
+      --radius: 4px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'DM Sans', sans-serif;
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      overflow-x: hidden;
+    }
+
+    /* Background glow */
+    body::before {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 10%, rgba(40,200,64,0.06) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 50% at 50% 40%, rgba(240,180,41,0.05) 0%, transparent 65%),
+        radial-gradient(ellipse 40% 40% at 10% 80%, rgba(26,74,40,0.25) 0%, transparent 55%);
+    }
+
+    /* Grid texture */
+    body::after {
+      content: ''; position: fixed; inset: 0; pointer-events: none; z-index: 0;
+      background-image:
+        linear-gradient(rgba(240,180,41,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(240,180,41,0.025) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      width: 100%; position: relative; z-index: 10;
+      display: flex; align-items: center; justify-content: center;
+      padding: 20px 48px;
+      border-bottom: 1px solid var(--gold-border);
+      background: rgba(8,15,10,0.80);
+      backdrop-filter: blur(14px);
+    }
+    .nav-logo { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--gold); letter-spacing: 0.1em; text-transform: uppercase; }
+
+    /* ── MAIN ── */
+    main {
+      position: relative; z-index: 1;
+      width: 100%; max-width: 700px;
+      padding: 72px 24px 80px;
+      display: flex; flex-direction: column; align-items: center;
+      text-align: center;
+    }
+
+    /* Success badge */
+    .success-ring {
+      width: 96px; height: 96px; border-radius: 50%;
+      background: rgba(40,200,64,0.10);
+      border: 2px solid rgba(40,200,64,0.35);
+      display: flex; align-items: center; justify-content: center;
+      margin-bottom: 36px;
+      animation: scaleIn 0.5s cubic-bezier(0.34,1.56,0.64,1) both;
+    }
+    .success-icon { font-size: 42px; animation: fadeIn 0.4s 0.3s ease both; }
+    @keyframes scaleIn { from { opacity:0; transform: scale(0.5); } to { opacity:1; transform: scale(1); } }
+    @keyframes fadeIn  { from { opacity:0; } to { opacity:1; } }
+
+    .tag-line {
+      font-family: 'Space Mono', monospace; font-size: 11px;
+      color: var(--green-bright); letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 18px; animation: fadeUp 0.5s 0.15s ease both;
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(34px, 5.5vw, 60px);
+      font-weight: 900; line-height: 1.08; letter-spacing: -0.022em;
+      animation: fadeUp 0.55s 0.2s ease both;
+    }
+    h1 em { font-style: italic; color: var(--gold); }
+
+    .sub {
+      margin-top: 20px; font-size: clamp(15px, 1.8vw, 17px);
+      color: var(--text-dim); font-weight: 300; line-height: 1.75;
+      max-width: 520px;
+      animation: fadeUp 0.55s 0.28s ease both;
+    }
+
+    /* ref box */
+    .ref-box {
+      margin-top: 32px; background: var(--gold-dim);
+      border: 1px solid var(--gold-border); border-radius: 8px;
+      padding: 14px 24px; font-family: 'Space Mono', monospace;
+      font-size: 12px; color: var(--gold); letter-spacing: 0.06em;
+      animation: fadeUp 0.55s 0.33s ease both;
+    }
+
+    /* divider */
+    .divider { width: 56px; height: 2px; background: var(--gold); margin: 40px auto 0; animation: fadeUp 0.55s 0.35s ease both; }
+
+    /* What happens next */
+    .next-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px; font-weight: 700; margin-top: 40px; margin-bottom: 28px;
+      animation: fadeUp 0.55s 0.38s ease both;
+    }
+    .next-title em { font-style: italic; color: var(--gold); }
+
+    .steps {
+      width: 100%; display: flex; flex-direction: column; gap: 0;
+      animation: fadeUp 0.55s 0.42s ease both;
+    }
+    .step {
+      display: flex; align-items: flex-start; gap: 20px;
+      padding: 22px 24px; background: var(--bg-2);
+      border: 1px solid var(--gold-border); text-align: left;
+      margin-bottom: -1px;
+    }
+    .step:first-child { border-radius: 8px 8px 0 0; }
+    .step:last-child  { border-radius: 0 0 8px 8px; margin-bottom: 0; }
+    .step-num {
+      font-family: 'Space Mono', monospace; font-size: 11px;
+      color: var(--gold); min-width: 28px; padding-top: 2px;
+      letter-spacing: 0.06em;
+    }
+    .step-body h4 { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+    .step-body p  { font-size: 13px; color: var(--text-dim); line-height: 1.65; }
+
+    /* community CTA */
+    .community-card {
+      margin-top: 40px; width: 100%;
+      background: var(--bg-2); border: 1px solid var(--gold);
+      border-radius: 10px; padding: 32px;
+      animation: fadeUp 0.55s 0.46s ease both;
+    }
+    .community-card h3 { font-family: 'Playfair Display', serif; font-size: 22px; font-weight: 700; margin-bottom: 10px; }
+    .community-card h3 em { font-style: italic; color: var(--gold); }
+    .community-card p { font-size: 14px; color: var(--text-dim); line-height: 1.7; margin-bottom: 22px; }
+    .btn-community {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: #25D366; color: #fff;
+      font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 15px;
+      padding: 15px 32px; border: none; border-radius: var(--radius);
+      cursor: pointer; text-decoration: none;
+      transition: all 0.2s;
+    }
+    .btn-community:hover { background: #1ebe5d; transform: translateY(-2px); box-shadow: 0 10px 28px rgba(37,211,102,0.28); }
+    .btn-community svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    /* share */
+    .share-section {
+      margin-top: 40px; width: 100%;
+      animation: fadeUp 0.55s 0.5s ease both;
+    }
+    .share-label { font-size: 12px; font-family: 'Space Mono', monospace; color: var(--text-dim); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 16px; }
+    .share-text {
+      background: var(--bg-2); border: 1px solid var(--gold-border);
+      border-radius: 8px; padding: 18px 20px;
+      font-size: 14px; color: var(--text); line-height: 1.7;
+      text-align: left; margin-bottom: 14px;
+      font-style: italic;
+    }
+    .btn-share {
+      background: transparent; border: 1px solid var(--gold);
+      color: var(--gold); font-family: 'DM Sans', sans-serif;
+      font-weight: 600; font-size: 14px; padding: 12px 28px;
+      border-radius: var(--radius); cursor: pointer; transition: all 0.2s;
+    }
+    .btn-share:hover { background: var(--gold-dim); }
+
+    /* footer */
+    footer {
+      position: relative; z-index: 1;
+      width: 100%; border-top: 1px solid var(--gold-border);
+      padding: 28px 24px; text-align: center;
+      background: var(--bg);
+    }
+    .footer-logo { font-family: 'Space Mono', monospace; font-size: 12px; color: var(--gold); margin-bottom: 8px; }
+    footer p { font-size: 12px; color: var(--text-dim); }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+
+    @media (max-width: 600px) {
+      main { padding: 52px 20px 60px; }
+      .step { padding: 18px 18px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">sellIT.ng · Digital Marketing with AI Masterclass 🇳🇬</div>
+</nav>
+
+<main>
+
+  <div class="success-ring">
+    <span class="success-icon">🎉</span>
+  </div>
+
+  <div class="tag-line">✓ Payment Confirmed · You're Registered</div>
+
+  <h1>You're <em>In.</em><br/>See You in June.</h1>
+
+  <p class="sub">Your registration for the <strong>Digital Marketing with AI Masterclass</strong> is confirmed. Check your email — your confirmation and all bonus materials will land there shortly.</p>
+
+  <div class="ref-box" id="ref-display">Reference: loading...</div>
+
+  <div class="divider"></div>
+
+  <div class="next-title">Here's What Happens <em>Next</em></div>
+
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">01</div>
+      <div class="step-body">
+        <h4>Check Your Email</h4>
+        <p>A confirmation email with your registration details and event information is on its way. Check your spam folder too if you don't see it within 10 minutes.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">02</div>
+      <div class="step-body">
+        <h4>Join the Private Community</h4>
+        <p>Click the button below to join our private WhatsApp group. This is where we'll share event updates, resources, and where you'll network with other attendees before the big day.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">03</div>
+      <div class="step-body">
+        <h4>Receive Your Bonus Materials</h4>
+        <p>Your 100+ Prompt Pack, AI Monetisation Checklist, and AI Money Blueprint Nigeria PDF will be sent to your email before the event so you can get a head start.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">04</div>
+      <div class="step-body">
+        <h4>Get Your Venue Details</h4>
+        <p>The exact Lagos venue address and logistics guide will be sent to you at least one week before the masterclass date in June 2026.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-num">05</div>
+      <div class="step-body">
+        <h4>Show Up & Transform Your Marketing</h4>
+        <p>Bring your laptop, your questions, and your ambition. We'll handle the rest. This is going to be a day that changes how you work forever.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Community CTA -->
+  <div class="community-card">
+    <h3>Join the <em>Private Community</em> Now</h3>
+    <p>Don't wait until June. Your fellow attendees are already in the group connecting, sharing ideas, and building momentum. Come in and introduce yourself — tell us why you registered and what you're most excited to learn.</p>
+    <a class="btn-community" href="https://chat.whatsapp.com/KwkgGOEjsxW3JVyDNY70mi" target="_blank" rel="noopener">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M16 3C9.373 3 4 8.373 4 15c0 2.385.664 4.61 1.813 6.512L4 29l7.695-1.793A12.94 12.94 0 0016 28c6.627 0 12-5.373 12-12S22.627 3 16 3z" fill="#fff" fill-opacity=".2"/>
+        <path d="M22.003 19.274c-.306-.153-1.809-.893-2.088-.994-.279-.102-.482-.153-.685.153-.203.306-.785.994-.962 1.197-.177.204-.354.23-.66.077-.306-.154-1.291-.476-2.459-1.517-.909-.81-1.522-1.812-1.7-2.118-.178-.306-.019-.47.133-.622.137-.136.306-.356.459-.534.153-.178.204-.306.306-.51.102-.203.051-.382-.026-.535-.077-.153-.685-1.654-.938-2.265-.247-.595-.498-.514-.685-.524l-.584-.01c-.203 0-.534.077-.813.382-.279.306-1.066 1.04-1.066 2.538 0 1.498 1.09 2.945 1.243 3.148.152.204 2.146 3.276 5.2 4.592.727.314 1.295.501 1.738.641.73.232 1.394.199 1.919.12.585-.087 1.809-.74 2.064-1.454.255-.713.255-1.325.178-1.453-.076-.128-.279-.204-.585-.357z" fill="#fff"/>
+      </svg>
+      Join Private WhatsApp Community →
+    </a>
+  </div>
+
+  <!-- Share section -->
+  <div class="share-section">
+    <div class="share-label">// Spread the word</div>
+    <div class="share-text">
+      "I just reserved my spot for the Digital Marketing with AI Masterclass with Oluwaseun Ogunseye of sellIT.ng — June 2026, Lagos. If you're a marketer or entrepreneur in Nigeria and you're not using AI yet, you're already behind. See you there 🚀"
+    </div>
+    <button class="btn-share" onclick="copyShareText()">Copy & Share on WhatsApp / Instagram →</button>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-logo">sellIT.ng · Digital Marketing with AI Masterclass 🇳🇬</div>
+  <p>© 2026 Oluwaseun Ogunseye / sellIT.ng. All rights reserved.</p>
+  <p style="margin-top:5px;">Questions? Email hello@sellit.ng</p>
+</footer>
+
+<script>
+  // Pull name + ref from URL params
+  (function() {
+    const params = new URLSearchParams(window.location.search);
+    const ref    = params.get('ref');
+    const name   = params.get('name');
+    const refEl  = document.getElementById('ref-display');
+
+    if (ref) {
+      refEl.textContent = 'Payment Reference: ' + ref;
+    } else {
+      refEl.style.display = 'none';
+    }
+
+    // Personalise heading if name present
+    if (name) {
+      const h1 = document.querySelector('h1');
+      h1.innerHTML = name.split(' ')[0] + ', You\'re <em>In.</em><br/>See You in June.';
+    }
+  })();
+
+  // Copy share text
+  function copyShareText() {
+    const text = `I just reserved my spot for the Digital Marketing with AI Masterclass with Oluwaseun Ogunseye of sellIT.ng — June 2026, Lagos. If you're a marketer or entrepreneur in Nigeria and you're not using AI yet, you're already behind. See you there 🚀`;
+    navigator.clipboard.writeText(text).then(() => {
+      const btn = document.querySelector('.btn-share');
+      btn.textContent = 'Copied! ✓ Paste it anywhere →';
+      btn.style.borderColor = '#28c840';
+      btn.style.color = '#28c840';
+      setTimeout(() => {
+        btn.textContent = 'Copy & Share on WhatsApp / Instagram →';
+        btn.style.borderColor = 'var(--gold)';
+        btn.style.color = 'var(--gold)';
+      }, 3000);
+    });
+  }
+</script>
+</body>
+</html>
